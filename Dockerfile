@@ -1,4 +1,4 @@
-FROM python:3.12.12-slim-bookworm
+FROM python:3.12.16-alpine3.24
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
@@ -6,12 +6,12 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 
 COPY requirements.txt ./
-RUN python -m pip install --no-cache-dir -r requirements.txt && \
-    groupadd --gid 10001 app && \
-    useradd --uid 10001 --gid app --home /app --shell /usr/sbin/nologin app
+RUN apk upgrade --no-cache && \
+    python -m pip install --no-cache-dir -r requirements.txt && \
+    addgroup -S -g 10001 app && \
+    adduser -S -D -H -u 10001 -G app -h /app -s /sbin/nologin app
 
 COPY --chown=app:app app/ ./app/
-
 USER 10001
 EXPOSE 8080
 
