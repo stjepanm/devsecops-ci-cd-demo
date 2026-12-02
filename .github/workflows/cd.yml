@@ -37,9 +37,14 @@ jobs:
           repo="ghcr.io/${GITHUB_REPOSITORY,,}"
           tag="$repo:$GITHUB_SHA"
           docker tag demo:ci "$tag"
-          docker push "$tag"
-          digest=$(docker inspect --format='{{index .RepoDigests 0}}' "$tag")
-          echo "image=$digest" >> "$GITHUB_OUTPUT"
+          push_output=$(docker push "$tag")
+          printf '%s\n' "$push_output"
+          digest=$(sed -nE 's/^.* digest: (sha256:[0-9a-f]{64}) size: [0-9]+$/\1/p' <<< "$push_output")
+          if [[ ! "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]; then
+            echo "Could not read the published image digest for $tag" >&2
+            exit 1
+          fi
+          echo "image=$repo@$digest" >> "$GITHUB_OUTPUT"
 
   deploy:
     needs: release
