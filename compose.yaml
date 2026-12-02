@@ -1,0 +1,6 @@
+services:
+  web:
+    image: ${IMAGE:?Set IMAGE to an immutable digest}
+    ports:
+      - "127.0.0.1:8080:8080"
+    restart: unless-stopped
