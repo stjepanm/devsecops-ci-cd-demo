@@ -1,14 +1,21 @@
 name: Build and scan
 description: Build and inspect container
+
 runs:
   using: composite
+
   steps:
     - shell: bash
       run: docker build -t demo:ci .
-    - uses: aquasecurity/trivy-action@0.33.1
+
+    - uses: aquasecurity/trivy-action@v0.33.1
       with:
         image-ref: demo:ci
         severity: HIGH,CRITICAL
         exit-code: '1'
+
     - shell: bash
       run: bash deploy/smoke-test.sh demo:ci
+
+
+
