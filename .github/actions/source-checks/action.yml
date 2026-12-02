@@ -1,4 +1,4 @@
-name: Source checks
+﻿name: Source checks
 description: Unit tests and static security checks
 runs:
   using: composite
@@ -12,10 +12,11 @@ runs:
         ruff check app tests
         python -m pytest --cov=app --cov-report=xml
         bandit -r app
-    - uses: aquasecurity/trivy-action@0.33.1
+    - uses: aquasecurity/trivy-action@v0.36.0
       with:
         scan-type: fs
         scan-ref: .
         scanners: vuln,secret,misconfig
         severity: HIGH,CRITICAL
         exit-code: '1'
+
