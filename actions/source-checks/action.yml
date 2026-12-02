@@ -1,0 +1,21 @@
+name: Source checks
+description: Unit tests and static security checks
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+    - shell: bash
+      run: |
+        python -m pip install pytest pytest-cov ruff bandit
+        ruff check app tests
+        python -m pytest --cov=app --cov-report=xml
+        bandit -r app
+    - uses: aquasecurity/trivy-action@0.33.1
+      with:
+        scan-type: fs
+        scan-ref: .
+        scanners: vuln,secret,misconfig
+        severity: HIGH,CRITICAL
+        exit-code: '1'
