@@ -1,7 +1,7 @@
 name: CD - Build, Publish and Deploy
 on:
   push:
-#    branches: [main]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -10,7 +10,7 @@ permissions:
 concurrency:
   group: demo-deployment
   cancel-in-progress: false
-  
+
 jobs:
 
   release:
@@ -55,12 +55,9 @@ jobs:
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }
-		  
+          password: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Deploy by digest
         env:
           IMAGE: ${{ needs.release.outputs.image }}
         run: bash deploy/deploy.sh "$IMAGE"
-
-
-
