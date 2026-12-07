@@ -17,3 +17,5 @@ runs:
 
     - shell: bash
       run: bash deploy/smoke-test.sh demo:ci
+
+
